@@ -14,5 +14,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e ".[dev]"
-      - run: pytest -q
+      - run: pytest -q --cov=ctrlsim --cov-report=term-missing
+      - name: Coverage summary
+        run: python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
       - run: python scripts/make_figures.py

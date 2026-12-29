@@ -1,8 +1,19 @@
 # control-estimation-examples (`ctrlsim`)
 
+[![test](https://github.com/fieldonelab/control-estimation-examples/actions/workflows/test.yml/badge.svg)](https://github.com/fieldonelab/control-estimation-examples/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+
 **PID 제어**와 **칼만 필터**를 Python(numpy·scipy·matplotlib)으로 시뮬레이션하고, 같은 공정에 여러 튜닝 규칙을 적용해 비교하는 **튜닝 리포트**를 만드는 예제입니다. 시험(pytest) 23개와 CI 가 있습니다.
 
 > 필드원랩이 직접 만든 **견본**입니다. 공정은 임의 단위의 예시 모델이며 특정 장비·고객과 무관합니다.
+
+**3줄로 재현**
+
+```sh
+pip install -e ".[dev]"
+pytest -q --cov=ctrlsim   # 시험 + 커버리지
+python scripts/make_figures.py   # 그림·튜닝 리포트
+```
 
 ![튜닝 비교](figures/02_tuning_comparison.png)
 
