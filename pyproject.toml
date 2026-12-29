@@ -1,0 +1,23 @@
+[project]
+name = "ctrlsim"
+version = "0.1.0"
+description = "PID 제어·칼만 필터 시뮬레이션과 튜닝 리포트 예제 — 필드원랩"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "matplotlib>=3.8"]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ctrlsim = "ctrlsim.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ctrlsim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
